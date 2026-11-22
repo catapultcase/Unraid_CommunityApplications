@@ -13,9 +13,11 @@
 &#xD;
 NOTE: USB displays work without privileged mode: the device rules allow USB serial (ttyACM, ttyUSB) only, so the container cannot open disks or the TPM. Leave Privileged off.&#xD;
 &#xD;
-The server runs as an unprivileged user (from 0.9.2.18). At start the container prepares itself as root, then drops root: it joins the group that owns this host's serial devices and takes ownership of its data folder, so there is nothing to chown and no group to add. An install made with an older version upgrades the same way.</Overview>
+The server runs as an unprivileged user. At start the container prepares itself as root, then drops root: it joins the group that owns this host's serial devices and takes ownership of its data folder, so there is nothing to chown and no group to add.&#xD;
+&#xD;
+HTTPS only, on 7180, with a certificate the server makes itself: the connection is encrypted, but the browser says Not secure until you accept it once. For a padlock, sign in to JunctionRelay Cloud and turn on the trusted certificate in Settings -&gt; HTTPS (optional; everything works without it).</Overview>
   <Category>HomeAutomation: Tools:Utilities</Category>
-  <WebUI>http://[IP]:[PORT:7180]/</WebUI>
+  <WebUI>https://[IP]:[PORT:7180]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/catapultcase/Unraid_CommunityApplications/main/JunctionRelay.xml</TemplateURL>
   <Icon>https://catapultcase.com/wp-content/uploads/2025/07/JunctionRelay-1.png</Icon>
   <ExtraParams>--device-cgroup-rule='c 166:* rmw' --device-cgroup-rule='c 188:* rmw'</ExtraParams>
@@ -28,13 +30,11 @@ The server runs as an unprivileged user (from 0.9.2.18). At start the container 
   <Config Name="Access Local Devices" Target="/dev" Default="" Mode="rw" Description="Required. Keep this as /dev. It is how the server sees USB displays, and how the container reads which group owns the host's serial devices so the unprivileged server can open them. Nothing else to set for serial devices." Type="Path" Display="always" Required="false" Mask="false">/dev</Config>
   <Config Name="Host Mapping" Target="7180" Default="7180" Mode="tcp" Description="" Type="Port" Display="always" Required="false" Mask="false">7180</Config>
   <Config Name="DB Location" Target="/app/data" Default="" Mode="rw" Description="The database, keys and uploaded content. The container takes ownership of this folder for its unprivileged user at start (uid and gid 10001 unless you add PUID and PGID variables, for example 99 and 100), so do not chown it yourself." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/junctionrelay</Config>
-  <Config Name="Serving SSH key" Target="/keys/serving_key" Default="" Mode="ro" Description="Optional. A private key for the serving boxes the Models page can swap. Mount it read-only - the server only runs the box's own swap script with it. Leave empty to leave serving off." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
-  <Config Name="Serving SSH key path" Target="JR_SERVING_SSH_KEY" Default="/keys/serving_key" Mode="" Description="Where the key lands inside the container. Unset means serving is off." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Invoice source (host)" Target="/invoices" Default="" Mode="ro" Description="Optional. A folder of invoice files the server may read when filing a purchase. Read-only on purpose - the server only ever reads from it." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Invoice read roots" Target="LAB_ATTACHMENT_ROOTS" Default="/invoices" Mode="" Description="Directories INSIDE the container the lab may read invoice files from, colon or comma separated. Unset means it reads no local paths at all and callers are told to upload instead. Reading arbitrary paths on request would turn a filing tool into a file-disclosure tool, so this is off unless you set it." Type="Variable" Display="advanced" Required="false" Mask="false">/invoices</Config>
   <Config Name="Documentation source (host)" Target="/docs" Default="" Mode="ro" Description="Optional. A folder of built MkDocs sites the server serves in the Documentation tab. Point it at a directory containing one or more built sites, e.g. a git clone's site/ folder. Read-only on purpose - the server only ever reads from it, and never writes to or clones your repository." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Documentation roots" Target="LAB_DOCS_ROOTS" Default="/docs" Mode="" Description="Directories INSIDE the container the Documentation tab may serve, colon or comma separated. Unset means the tab is off. Serving arbitrary paths on request would turn a docs viewer into a file-disclosure tool, so this is off unless you set it." Type="Variable" Display="advanced" Required="false" Mask="false">/docs</Config>
-  <Config Name="Public URL" Target="LAB_PUBLIC_URL" Default="" Mode="" Description="Optional. How this server is reached on your network, e.g. http://10.0.0.5:7180. Used to print a working upload command when an invoice file is not readable from the server." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Public URL" Target="LAB_PUBLIC_URL" Default="" Mode="" Description="Optional. How this server is reached on your network, e.g. https://10.0.0.5:7180. Used to print a working upload command when an invoice file is not readable from the server." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <TailscaleStateDir/>
 
 </Container>
