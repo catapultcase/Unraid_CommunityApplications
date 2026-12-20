@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Maintainer>
-  <Icon>https://catapultcase.com/wp-content/uploads/2025/05/jr_logo-scaled.png</Icon>
+  <Icon>https://raw.githubusercontent.com/catapultcase/Unraid_CommunityApplications/main/images/maintainer-icon.png</Icon>
   <Profile>
     Hardware enthusiast and developer of JunctionRelay, an open source platform for real-time device and sensor coordination.
   </Profile>

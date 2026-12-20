@@ -19,7 +19,7 @@ HTTPS only, on 7180, with a certificate the server makes itself: the connection 
   <Category>HomeAutomation: Tools:Utilities</Category>
   <WebUI>https://[IP]:[PORT:7180]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/catapultcase/Unraid_CommunityApplications/main/JunctionRelay.xml</TemplateURL>
-  <Icon>https://catapultcase.com/wp-content/uploads/2025/07/JunctionRelay-1.png</Icon>
+  <Icon>https://raw.githubusercontent.com/catapultcase/Unraid_CommunityApplications/main/images/junctionrelay-icon.png</Icon>
   <ExtraParams>--device-cgroup-rule='c 166:* rmw' --device-cgroup-rule='c 188:* rmw'</ExtraParams>
   <PostArgs/>
   <CPUset/>
